@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love System v2.0 💘</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 40px 20px;
+    background: linear-gradient(-45deg, #ff4b5c, #ff9a9e, #fad0c4, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 100%;
+    width: 420px;
+    position: relative;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+.system-msg {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+    min-height: 40px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    max-width: 100%;
+}
+
+.yes {
+    background: #ff4b5c;
+    color: white;
+    word-wrap: break-word;
+}
+
+.no {
+    background: #444;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.final-message {
+    font-size: 20px;
+    color: #ff4b5c;
+    margin-top: 30px;
+    word-wrap: break-word;
+}
+
+.floating {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💘 Love System Request</h1>
+    <p>Will you be my Valentine? 🥺</p>
+
+    <div class="buttons">
+        <button class="yes" id="yesBtn" onclick="acceptLove()">YES 💖</button>
+        <button class="no" onclick="rejectLove()">NO ❌</button>
+    </div>
+
+    <div class="system-msg" id="systemMsg"></div>
+    <div class="final-message" id="finalMsg"></div>
+</div>
+
+<script>
+
+let yesSize = 16;
+
+function rejectLove() {
+    const msg = document.getElementById("systemMsg");
+    const yesBtn = document.getElementById("yesBtn");
+
+    yesSize += 6;
+
+    // Cap growth so it doesn't break layout completely
+    if (yesSize > 80) {
+        yesSize = 80;
+    }
+
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize / 1.2) + "px " + (yesSize * 2) + "px";
+
+    msg.innerHTML = "🚨 Error 404: You cannot say no.<br>System overriding choice...";
+
+    if (yesSize > 50) {
+        msg.innerHTML = "⚠️ Resistance is futile. Love protocol activating... 💕";
+    }
+}
+
+function acceptLove() {
+    document.getElementById("finalMsg").innerHTML =
+        "💖 ACCESS GRANTED 💖<br><br>You just made my heart reboot with happiness 🥰✨<br><br>Mission: Forever Together 🚀💕";
+
+    document.getElementById("systemMsg").innerHTML = "";
+
+    // Smooth scroll to bottom
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+function createFloating() {
+    const float = document.createElement("div");
+    float.classList.add("floating");
+    float.innerHTML = "💖";
+    float.style.left = Math.random() * 100 + "vw";
+    float.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(float);
+
+    setTimeout(() => {
+        float.remove();
+    }, 6000);
+}
+
+setInterval(createFloating, 300);
+
+</script>
+
+</body>
+</html>

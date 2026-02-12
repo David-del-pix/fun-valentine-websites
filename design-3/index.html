@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Really Sure? 💘</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    padding: 40px 20px;
+    background: linear-gradient(-45deg, #ff6a88, #ff99ac, #ffc3a0, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 100%;
+    width: 450px;
+    position: relative;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+.question {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 60px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4b5c;
+    color: white;
+}
+
+.no {
+    background: #555;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.final-message {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ff4b5c;
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); }
+    100% { transform: translateY(-10vh) scale(1.2); }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <div class="question" id="questionText">
+        Are you sure you want to say no? 😏
+    </div>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">YES 💖</button>
+        <button class="no" onclick="nextQuestion()">NO 😈</button>
+    </div>
+
+    <div class="final-message" id="finalMessage"></div>
+</div>
+
+<script>
+
+let level = 0;
+
+const questions = [
+"Are you absolutely sure? 🤨",
+"Like... 100% sure? 🧐",
+"What if I bring chocolate? 🍫",
+"What if I cook for you? 👨‍🍳💕",
+"What if I send you cute memes daily? 😂",
+"What if I write you love letters? ✍️💌",
+"What if I pray for you every day? 🙏💖",
+"What if I build you websites like this forever? 💻😍",
+"Last chance… are you really sure? 🥺",
+"System warning ⚠️: Saying NO may cause extreme cuteness overload."
+];
+
+function nextQuestion() {
+    const questionText = document.getElementById("questionText");
+
+    if (level < questions.length) {
+        questionText.innerHTML = questions[level];
+        level++;
+    } else {
+        questionText.innerHTML = "Nice try 😌 But destiny says YES 💕";
+    }
+}
+
+function sayYes() {
+    document.getElementById("finalMessage").innerHTML =
+    "💖 YAYYYYY!!! 💖<br><br>You just unlocked premium boyfriend mode 🥰✨<br><br>Mission: Forever & Always 🚀💕";
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+}
+
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHearts, 300);
+
+</script>
+
+</body>
+</html>
