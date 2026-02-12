@@ -42,7 +42,7 @@ Sweet success message
 Fully responsive
 
 🔗 Live Demo:
-https://yourusername.github.io/fun-valentine-websites/design-1/
+https://David-del-pix.github.io/fun-valentine-websites/design-1/
 
 💻 Design 2 – Love System Override
 
@@ -59,7 +59,7 @@ Animated gradient background
 Responsive layout
 
 🔗 Live Demo:
-https://yourusername.github.io/fun-valentine-websites/design-2/
+https://David-del-pix.github.io/fun-valentine-websites/design-2/
 
 😂 Design 3 – 10 Confirmation Levels
 
@@ -74,7 +74,7 @@ Floating hearts
 Mobile-friendly design
 
 🔗 Live Demo:
-https://yourusername.github.io/fun-valentine-websites/design-3/
+https://David-del-pix.github.io/fun-valentine-websites/design-3/
 
 🛠️ Technologies Used
 
@@ -122,3 +122,4 @@ David Mpangala
 Aspiring Full-Stack Developer 🚀
 
 India 🇮🇳
+
